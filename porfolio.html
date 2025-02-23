@@ -336,19 +336,69 @@
                     <a class="btn btn-link" href="">Terms & Condition</a>
                     <a class="btn btn-link" href="">Support</a>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="text-uppercase mb-4">Newsletter</h4>
-                    <div class="position-relative mb-4">
-                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn  py-2 position-absolute top-0 end-0 mt-2 me-2" style="color: black;">SignUp</button>
-                    </div>
-                    <div class="d-flex pt-1 m-n1">
-                        <a class="btn btn-lg-square btn-dark  m-1 secondary-text" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-lg-square btn-dark  m-1 secondary-text" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-lg-square btn-dark  m-1 secondary-text" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-lg-square btn-dark  m-1 secondary-text" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
+               <div class="col-lg-4 col-md-6">
+    <h4 class="text-uppercase mb-4">Newsletter</h4>
+    <div class="position-relative mb-4">
+        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="email" id="email-input" placeholder="Your email" required>
+        <button type="button" id="signup-button" class="btn py-2 position-absolute top-0 end-0 mt-2 me-2" style="color: black;">SignUp</button>
+    </div>
+    <div id="response-message" style="color: green; display: none;">Your subscription request has been sent. Thank you!</div>
+
+    <div class="d-flex pt-1 m-n1">
+        <a class="btn btn-lg-square btn-dark m-1 secondary-text" href=""><i class="fab fa-twitter"></i></a>
+        <a class="btn btn-lg-square btn-dark m-1 secondary-text" href=""><i class="fab fa-facebook-f"></i></a>
+        <a class="btn btn-lg-square btn-dark m-1 secondary-text" href=""><i class="fab fa-youtube"></i></a>
+        <a class="btn btn-lg-square btn-dark m-1 secondary-text" href=""><i class="fab fa-linkedin-in"></i></a>
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'https://choop.one/peter/hymmeske/NewsLettersEmails/submit_email.php';
+
+    document.getElementById('signup-button').addEventListener('click', function (e) {
+        e.preventDefault(); // Prevent default button behavior
+
+        const emailInput = document.getElementById('email-input').value.trim();
+        const responseMessage = document.getElementById('response-message');
+
+        // Simple email validation
+        if (!emailInput || !emailInput.includes('@')) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+
+        // Prepare form data
+        const formData = new FormData();
+        formData.append('email', emailInput);
+
+        // Send request to PHP script
+        fetch(scriptURL, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.text())  
+        .then(data => {
+            if (data.trim() === 'success') {
+                responseMessage.style.color = 'green';
+                responseMessage.innerText = 'Thank you for signing up!';
+                responseMessage.style.display = 'block';
+                document.getElementById('email-input').value = ''; // Clear input
+            } else {
+                responseMessage.style.color = 'red';
+                responseMessage.innerText = data; // Show error message from PHP
+                responseMessage.style.display = 'block';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            responseMessage.style.color = 'red';
+            responseMessage.innerText = 'Something went wrong. Please try again later.';
+            responseMessage.style.display = 'block';
+        });
+    });
+</script>
+
+
             </div>
         </div>
         <div class="container">
